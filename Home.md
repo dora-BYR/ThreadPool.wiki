@@ -5,4 +5,5 @@ Welcome to the LThreadPool wiki!
 3. Every sub-thread will do scanning the task-quene all the time when it's idle.
 
 single-thread&multi-task / multi-thread&multi-task supported.
-See test code for more infomation.
+
+See test code for more infomation please.
