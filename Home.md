@@ -6,4 +6,4 @@ Welcome to the LThreadPool wiki!
 
 single-thread&multi-task / multi-thread&multi-task supported.
 
-See test code for more information please.
+See the test code for more information please.
