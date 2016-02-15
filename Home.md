@@ -4,4 +4,5 @@ Welcome to the LThreadPool wiki!
 2. If you want more sub-thread to do your task, you can use 'addThread(count)' to create a new sub-thread.
 3. Every sub-thread will do scanning the task-quene all the time when it's idle.
 
+single-thread&multi-task / multi-thread&multi-task supported.
 See test code for more infomation.
