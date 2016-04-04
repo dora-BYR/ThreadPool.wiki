@@ -25,7 +25,7 @@ Welcome to the LThreadPool wiki!
 	});
 
 ##Sample 2
-// sample 1
+	// sample 1
 	auto task1 = LTask::create([=]() {
 		LLOG("i'm a sub thread task 1");
 		do {
