@@ -24,17 +24,6 @@ Welcome to the LThreadPool wiki!
 		} while (count < 12);
 	});
 
-// sample 3
-	auto pool = LThreadPool::getInstance();
-	pool->pushTask([=]() {
-		LLOG("i'm a sub thread task 3");
-		int count = 0;
-		do {
-			LLOG("i'm task 3");
-			count = count + 1;
-		} while (count < 12);
-	});
-
 #Tips:
 1. Get the thread-pool instance. there will be 1 default sub thread created.
 2. If you want more sub-thread to do your task, you can use 'addThread(count)' to create a new sub-thread.
