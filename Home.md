@@ -1,7 +1,7 @@
 Welcome to the LThreadPool wiki!
 #Usage
 ##Sample 1
-        // sample 2
+// sample 2
 	auto task2 = LTask::create([=]() {
 		LLOG("i'm a sub thread task 2");
 		int count = 0;
@@ -22,6 +22,44 @@ Welcome to the LThreadPool wiki!
 			count = count + 1;
 		} while (count < 12);
 	});
+
+##Sample 2
+// sample 1
+	auto task1 = LTask::create([=]() {
+		LLOG("i'm a sub thread task 1");
+		do {
+			LLOG("i'm task 1");
+		} while (1);
+	});
+	task1->commit(true); // 'true' - new thead created.
+
+	// sample 2
+	auto pool = LThreadPool::getInstance();
+	const char * name = "longhui";
+	int age = 25;
+	std:string desc("master of BUPT");
+	TaskDataParam * dataParam = new TaskDataParam();
+	dataParam->pushString("name", std::string(name));
+	dataParam->pushNumber("age", age);
+	dataParam->pushString("desc", std::string(desc));
+	pool->pushCommonTask([=](TaskDataParam * _dataParam) {
+		LLOG("i'm a sub thread task 2");
+		do {
+		    LLOG("i'm task 2");
+			LLOG("name = %s", _dataParam->getStringValue("name").c_str());
+			LLOG("age = %ld", _dataParam->getNumberValue("age"));
+			LLOG("desc = %s", _dataParam->getStringValue("desc").c_str());
+		} while (1);
+	}, dataParam);
+
+	// sample 3
+	pool->pushTask([=]() {
+		LLOG("i'm a sub thread task 3");
+		do {
+			LLOG("i'm task 3");
+		} while (1);
+	});
+	pool->addThread(1);
 
 #Tips:
 1. Get the thread-pool instance. there will be 1 default sub thread created.
