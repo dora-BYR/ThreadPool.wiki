@@ -2,7 +2,7 @@ Welcome to the LThreadPool wiki!
 [https://github.com/dora-BYR/ThreadPool/wiki](https://github.com/dora-BYR/ThreadPool/wiki)
 #Usage
 ##Sample 1
- 
+//
 // sample 2
 	auto task2 = LTask::create([=]() {
 		LLOG("i'm a sub thread task 2");
