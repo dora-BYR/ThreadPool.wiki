@@ -10,9 +10,8 @@ Welcome to the LThreadPool wiki!
 			count = count + 1;
 		} while (count < 8);
 	});
-	task2->commit();
-
-	// sample 3
+	task2->commit();	
+// sample 3
 	auto pool = LThreadPool::getInstance();
 	pool->pushTask([=]() {
 		LLOG("i'm a sub thread task 3");
