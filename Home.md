@@ -1,16 +1,8 @@
 Welcome to the LThreadPool wiki!
 #Usage
 ##Sample 1
-        auto pool = LThreadPool::getInstance();
-	pool->pushTask([=]() {
-		LLOG("i'm a sub thread task 1");
-		int count = 0;
-		do {
-			LLOG("i'm task 1");
-			count = count + 1;
-		} while (count < 10);
-	});
-	pool->pushTask([=]() {
+        // sample 2
+	auto task2 = LTask::create([=]() {
 		LLOG("i'm a sub thread task 2");
 		int count = 0;
 		do {
@@ -18,6 +10,10 @@ Welcome to the LThreadPool wiki!
 			count = count + 1;
 		} while (count < 8);
 	});
+	task2->commit();
+
+	// sample 3
+	auto pool = LThreadPool::getInstance();
 	pool->pushTask([=]() {
 		LLOG("i'm a sub thread task 3");
 		int count = 0;
